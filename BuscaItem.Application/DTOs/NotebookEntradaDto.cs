@@ -4,5 +4,5 @@ using System.Text;
 
 namespace BuscaItem.Application.DTOs
 {
-    public record NotebookEntradaDto(string NomeProcurado, decimal ValorMaximoLance, decimal LucroMinimoDesejado);
+    public record NotebookEntradaDto(string NomeProcurado, decimal ValorMaximoLance, decimal? LucroMinimoDesejado);
 }
