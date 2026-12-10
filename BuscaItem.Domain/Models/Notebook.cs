@@ -23,6 +23,9 @@ public class Notebook
         ValordeMercado = valordeMercado;
 
     }
+
+
+
     public decimal LucroPotencial()
     {
         return ValordeMercado - LanceAtual;
