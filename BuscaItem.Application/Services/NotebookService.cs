@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using BuscaItem.Application.DTOs;
 using BuscaItem.Application.Interfaces;
-using BuscaItem.Domain.Interfaces;
 using BuscaItem.Domain.Models;
 namespace BuscaItem.Application.Services
 {

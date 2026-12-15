@@ -8,6 +8,11 @@ namespace BuscaItem.Infrastructure.Repositories
     public class NotebookRepository : INotebookRepository
     {
         private static readonly List<Notebook> _notebook = [];
+
+        public void BuscaNotebook()
+        {
+
+        }
         public void AdicionarNotebook(Notebook notebook)
         {
            _notebook.Add(notebook);

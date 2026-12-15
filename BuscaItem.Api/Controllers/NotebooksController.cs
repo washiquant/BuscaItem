@@ -25,7 +25,7 @@ namespace BuscaItem.Api.Controllers
         [HttpGet]
         public IActionResult Listar()
         {
-            var Oportunidades = _notebookService.ListarOportunidades();
+            var Oportunidades = _notebookService.BuscarOportunidadesAsync();
             return Ok(Oportunidades);
 
         }
