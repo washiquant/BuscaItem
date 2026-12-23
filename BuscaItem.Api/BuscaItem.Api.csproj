@@ -7,6 +7,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\BuscaItem.Application\BuscaItem.Application.csproj" />
 		<ProjectReference Include="..\BuscaItem.Infrastructure\BuscaItem.Infrastructure.csproj" />
 	</ItemGroup>

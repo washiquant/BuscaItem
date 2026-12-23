@@ -15,7 +15,7 @@ namespace BuscaItem.Application.Services
         {
             _buscaNotebook = buscaNotebook;
         }
-        public async Task<IReadOnlyList<NotebookSaidaDto>> BuscarOportunidadesAsync(NotebookEntradaDto notebookEntrada, CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyList<NotebookSaidaDto>> BuscarOportunidadesAsync(string nomeNotebook, NotebookEntradaDto notebookEntrada, CancellationToken cancellationToken = default)
         {
             List<NotebookSaidaDto> listaNotebooks = new List<NotebookSaidaDto>();
             var retornoBuscaNotebook = await _buscaNotebook.BuscarNotebooksAsync(notebookEntrada,cancellationToken);
