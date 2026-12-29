@@ -21,14 +21,16 @@ namespace BuscaItem.Infrastructure.Services
        
         public async Task<IReadOnlyList<NotebookIntermedarioDto>>BuscarNotebooksAsync(NotebookEntradaDto filtro, CancellationToken cancellationToken)
         {
-            var response = await _httpClient.GetAsync("https://offer-query.superbid.net/seo/offers/?locale=pt_BR&portalId=[2,15]&requestOrigin=marketplace&timeZoneId=America%2FSao_Paulo&preOrderBy=orderByFirstOpenedOffersAndSecondHasPhoto&filter=&keyword=notebook&orderBy=score:desc&searchType=opened&urlSeo=https://www.superbid.net/busca/notebook");
+            var response = await _httpClient.GetAsync("https://offer-query.superbid.net/seo/offers/?locale=pt_BR&portalId=[2,15]&requestOrigin=marketplace&timeZoneId=America%2FSao_Paulo&preOrderBy=orderByFirstOpenedOffersAndSecondHasPhoto&filter=&keyword=notebook&orderBy=score:desc&searchType=opened&urlSeo=https://www.superbid.net/busca/notebook", cancellationToken);
             if (response.IsSuccessStatusCode)
             {
-                Console.WriteLine("Foi um sucesso");
-
+                return Array.Empty<NotebookIntermedarioDto>();
             }
             else
-                Console.WriteLine($"Deu ruim: {response.StatusCode }");
+            {
+                throw new HttpRequestException("Falha na SuperBid");
+            }
+
 
 
         }

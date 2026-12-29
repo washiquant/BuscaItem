@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using BuscaItem.Domain.Interfaces;
 using BuscaItem.Application.Services;
+using BuscaItem.Application.DTOs;
 namespace BuscaItem.Api.Controllers
 {
     public sealed record CadastrarNotebookRequest(
@@ -23,10 +24,10 @@ namespace BuscaItem.Api.Controllers
             _notebookService = notebookService;
         }
         [HttpGet]
-        public IActionResult Listar()
+        public async Task<IActionResult> Listar([FromQuery]NotebookEntradaDto filtro, CancellationToken cancellationToken)
         {
-            var Oportunidades = _notebookService.BuscarOportunidadesAsync();
-            return Ok(Oportunidades);
+            var oportunidades = await _notebookService.BuscarOportunidadesAsync(nomeNotebook, filtro,cancellationToken);
+            return Ok(oportunidades);
 
         }
         [HttpPost]
@@ -34,7 +35,7 @@ namespace BuscaItem.Api.Controllers
         {
             try
             {
-                _notebookService.CadastrarOportunidade(
+                _notebookService.BuscarOportunidadesAsync(
                     request.nomeNotebook,
                     request.LanceAtual,
                     request.ValorDeMercado

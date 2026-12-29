@@ -9,10 +9,10 @@ namespace BuscaItem.Infrastructure.Repositories
     {
         private static readonly List<Notebook> _notebook = [];
 
-        public void BuscarNotebooksAsync()
-        {
-            _notebook
-        }
+        //public void BuscarNotebooksAsync()
+        //{
+        //    _notebook;
+        //}
         public void AdicionarNotebook(Notebook notebook)
         {
            _notebook.Add(notebook);
