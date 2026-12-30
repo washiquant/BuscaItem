@@ -12,7 +12,7 @@ public class Notebook
     public decimal TaxaLeiloeiro { get; set; }
 
 
-    public Notebook(string nomeNotebook, decimal lanceAtual, decimal valordeMercado)
+    public Notebook(string nomeNotebook, decimal lanceAtual, decimal valordeMercado, CancellationToken cancellationToken)
     {
         NomeNotebook = nomeNotebook;
         if (lanceAtual < 0)

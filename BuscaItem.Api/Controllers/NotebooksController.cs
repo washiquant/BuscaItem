@@ -26,7 +26,7 @@ namespace BuscaItem.Api.Controllers
         [HttpGet]
         public async Task<IActionResult> Listar([FromQuery]NotebookEntradaDto filtro, CancellationToken cancellationToken)
         {
-            var oportunidades = await _notebookService.BuscarOportunidadesAsync(nomeNotebook, filtro,cancellationToken);
+            var oportunidades = await _notebookService.BuscarOportunidadesAsync( "T14", filtro, cancellationToken);
             return Ok(oportunidades);
 
         }
@@ -35,7 +35,7 @@ namespace BuscaItem.Api.Controllers
         {
             try
             {
-                _notebookService.BuscarOportunidadesAsync(
+                _notebookService.CadastrarOportunidadesAsync(
                     request.nomeNotebook,
                     request.LanceAtual,
                     request.ValorDeMercado
